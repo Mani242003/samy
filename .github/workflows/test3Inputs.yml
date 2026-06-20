@@ -1,0 +1,24 @@
+name: Test 3 Inputs Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        required: true
+        default: "1.0.0"
+
+      environment:
+        required: true
+
+      region:
+        required: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "==== TEST PIPELINE ===="
+          echo "Version: ${{ inputs.version }}"
+          echo "Environment: ${{ inputs.environment }}"
+          echo "Region: ${{ inputs.region }}"
