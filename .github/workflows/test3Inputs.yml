@@ -15,6 +15,17 @@ on:
       checker1:
         required: true
 
+# jobs:
+#   test:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - run: |
+#           echo "==== TEST PIPELINE ===="
+#           echo "Version: ${{ inputs.version }}"
+#           echo "Environment: ${{ inputs.environment }}"
+#           echo "Region: ${{ inputs.region }}"
+
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -24,3 +35,13 @@ jobs:
           echo "Version: ${{ inputs.version }}"
           echo "Environment: ${{ inputs.environment }}"
           echo "Region: ${{ inputs.region }}"
+          echo "Checker: ${{ inputs.checker1 }}"
+
+      - name: Fail if checker1 is true
+        run: |
+          if [ "${{ inputs.checker1 }}" = "true" ]; then
+            echo "❌ Failing because checker1 is true"
+            exit 1
+          else
+            echo "✅ checker1 is false, continuing"
+          fi
