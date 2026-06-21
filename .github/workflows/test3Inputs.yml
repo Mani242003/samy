@@ -12,6 +12,8 @@ on:
 
       region:
         required: true
+      checker1:
+        required: true
 
 jobs:
   test:
