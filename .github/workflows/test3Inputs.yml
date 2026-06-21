@@ -45,3 +45,9 @@ jobs:
           else
             echo "✅ checker1 is false, continuing"
           fi
+          
+      - name: Force failure
+        run: |
+          echo "Forcing pipeline failure..."
+          exit 1
+
